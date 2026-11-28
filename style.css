@@ -2316,3 +2316,41 @@ footer,
 .info-instagram:hover {
   border-color: color-mix(in srgb, var(--destaque) 70%, transparent);
 }
+
+/* Primeira secção: valores S-E-R */
+.apresentacao-grelha .botao-pagina {
+  margin-top: 2rem;
+}
+
+.valores {
+  list-style: none;
+  padding-left: 2rem;
+  border-left: 2px solid var(--destaque);
+}
+
+.valores li {
+  font-family: var(--fonte-texto);
+  font-style: italic;
+  font-weight: 300;
+  font-size: clamp(1.5rem, 2.4vw, 2rem);
+  line-height: 1.35;
+  color: var(--texto);
+}
+
+.valores li span {
+  font-style: normal;
+  font-weight: 700;
+  color: var(--destaque);
+}
+
+/* Manifesto: fotografia da equipa no topo */
+.manifesto-topo .inicio-fundo {
+  background-image: url("imagens/grupo.jpeg?v=2");
+  background-position: center 30%;
+}
+
+@media (max-width: 700px) {
+  .manifesto-topo .inicio-fundo {
+    background-position: 50% 30%;
+  }
+}
