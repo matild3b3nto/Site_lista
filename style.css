@@ -2343,6 +2343,34 @@ footer,
   color: var(--destaque);
 }
 
+@media (max-width: 860px) {
+  .apresentacao-grelha {
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 1.2rem;
+    row-gap: 0;
+    align-items: stretch;
+  }
+
+  .apresentacao-grelha > div {
+    display: contents;
+  }
+
+  .apresentacao-grelha h2 {
+    grid-column: 1 / -1;
+  }
+
+  .valores {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-left: 0.9rem;
+  }
+
+  .valores li {
+    font-size: clamp(1.05rem, 3.2vw, 1.4rem);
+  }
+}
+
 /* Manifesto: fotografia da equipa no topo */
 .manifesto-topo .inicio-fundo {
   background-image: url("imagens/grupo.jpeg?v=2");
