@@ -280,20 +280,31 @@ function irPara(alvo) {
   });
 }
 
+const enderecoLimpo = () => history.replaceState(null, "", location.pathname + location.search);
+
 document.querySelectorAll('a[href^="#"]').forEach((ligacao) => {
   ligacao.addEventListener("click", (evento) => {
     const id = ligacao.getAttribute("href").slice(1);
     const alvo = id && document.getElementById(id);
     if (!alvo) return;
     evento.preventDefault();
-    history.pushState(null, "", `#${id}`);
     irPara(alvo);
   });
 });
 
-if (location.hash) {
-  const alvoInicial = document.getElementById(location.hash.slice(1));
-  if (alvoInicial) window.addEventListener("load", () => irPara(alvoInicial));
+if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+
+const navegacao = performance.getEntriesByType("navigation")[0];
+const recarregou = navegacao && navegacao.type === "reload";
+const alvoInicial = location.hash && document.getElementById(location.hash.slice(1));
+
+if (recarregou || !alvoInicial) {
+  if (location.hash) enderecoLimpo();
+  window.scrollTo(0, 0);
+  window.addEventListener("load", () => window.scrollTo(0, 0));
+} else {
+  enderecoLimpo();
+  window.addEventListener("load", () => irPara(alvoInicial));
 }
 
 

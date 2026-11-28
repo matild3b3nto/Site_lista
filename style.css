@@ -386,7 +386,7 @@ nav > a:hover,
   inset: 0;
   top: var(--altura-cabecalho, 6.7rem);
   z-index: -2;
-  background: url("imagens/abertura.jpg?v=3") center / cover no-repeat;
+  background: url("imagens/abertura.jpg?v=4") center / cover no-repeat;
   filter: saturate(0.75);
 }
 
@@ -2255,4 +2255,64 @@ footer,
   .pagina-topo-curta + .leitura {
     padding-top: 2rem;
   }
+}
+
+/* Manifesto: texto corrido numa só coluna */
+.leitura-manifesto {
+  grid-template-columns: 1fr;
+  justify-items: center;
+}
+
+.leitura-manifesto .texto-manifesto {
+  max-width: 68ch;
+}
+
+.leitura-manifesto blockquote {
+  margin: 0 0 2.5rem;
+}
+
+.manifesto-voto,
+.texto-manifesto p.manifesto-assinatura {
+  font-family: var(--fonte-titulos);
+  color: var(--destaque);
+}
+
+.texto-manifesto p.manifesto-voto {
+  margin-top: 2.5rem;
+  font-weight: 700;
+}
+
+.texto-manifesto p.manifesto-assinatura {
+  margin-top: 2.5rem;
+  font-weight: 900;
+  font-size: 1.1rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.texto-manifesto p.manifesto-voto + p.manifesto-assinatura {
+  margin-top: 0.4rem;
+}
+
+/* Caixas em verde escuro: "E o que decide?", testemunhos publicados e Instagram */
+.competencia {
+  background: #004E2A;
+}
+
+.competencia:hover {
+  background: #00592F;
+}
+
+.testemunho,
+.info-instagram {
+  background: #004E2A;
+  border: 1px solid color-mix(in srgb, var(--destaque) 35%, transparent);
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--texto) 12%, transparent),
+    0 4px 10px rgba(0, 0, 0, 0.18),
+    0 22px 40px -18px rgba(0, 0, 0, 0.55);
+}
+
+.info-instagram:hover {
+  border-color: color-mix(in srgb, var(--destaque) 70%, transparent);
 }
