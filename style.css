@@ -2382,3 +2382,33 @@ footer,
     background-position: 50% 30%;
   }
 }
+
+/* Deslizar mais suave, sobretudo no telemóvel */
+#cabecalho {
+  transform: translateZ(0);
+  will-change: transform;
+}
+
+.inicio-fundo {
+  transform: translateZ(0);
+}
+
+.revelar {
+  will-change: opacity, transform;
+}
+
+@media (max-width: 700px) {
+  #cabecalho,
+  #cabecalho.compacto {
+    box-shadow: 0 6px 16px -6px rgba(0, 0, 0, 0.45);
+  }
+
+  .revelar {
+    transform: translateY(16px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+
+  .candidato {
+    box-shadow: 0 6px 14px -8px rgba(0, 0, 0, 0.5);
+  }
+}

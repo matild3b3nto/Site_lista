@@ -65,10 +65,16 @@ function medirCabecalho() {
 
 new ResizeObserver(medirCabecalho).observe(cabecalho, { box: "border-box" });
 
+let pedidoScroll = false;
 window.addEventListener("scroll", () => {
-  atualizarCabecalho();
-  if (window.scrollY <= 0) medirCabecalho();
-});
+  if (pedidoScroll) return;
+  pedidoScroll = true;
+  requestAnimationFrame(() => {
+    pedidoScroll = false;
+    atualizarCabecalho();
+    if (window.scrollY <= 0) medirCabecalho();
+  });
+}, { passive: true });
 window.addEventListener("load", medirCabecalho);
 ecraEstreito.addEventListener("change", atualizarCabecalho);
 atualizarCabecalho();
@@ -104,7 +110,7 @@ const observador = new IntersectionObserver((entradas) => {
 
 elementos.forEach((elemento, indice) => {
   elemento.classList.add("revelar");
-  elemento.style.transitionDelay = `${(indice % 3) * 0.1}s`;
+  if (!ecraEstreito.matches) elemento.style.transitionDelay = `${(indice % 3) * 0.1}s`;
   observador.observe(elemento);
 });
 
