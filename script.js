@@ -302,9 +302,34 @@ if ("scrollRestoration" in history) history.scrollRestoration = "manual";
 
 const navegacao = performance.getEntriesByType("navigation")[0];
 const recarregou = navegacao && navegacao.type === "reload";
+const voltou = navegacao && navegacao.type === "back_forward";
 const alvoInicial = location.hash && document.getElementById(location.hash.slice(1));
+const chavePosicao = `posicao:${location.pathname}`;
 
-if (recarregou || !alvoInicial) {
+function guardarPosicao() {
+  try { sessionStorage.setItem(chavePosicao, String(Math.round(window.scrollY))); } catch (e) {}
+}
+window.addEventListener("pagehide", guardarPosicao);
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "hidden") guardarPosicao();
+});
+document.querySelectorAll('a[href]:not([href^="#"])').forEach((ligacao) => {
+  ligacao.addEventListener("click", guardarPosicao);
+});
+
+let posicaoGuardada = null;
+try { posicaoGuardada = sessionStorage.getItem(chavePosicao); } catch (e) {}
+
+if (voltou && posicaoGuardada !== null) {
+  const y = Number(posicaoGuardada);
+  if (location.hash) enderecoLimpo();
+  const repor = () => window.scrollTo(0, y);
+  repor();
+  window.addEventListener("load", () => {
+    repor();
+    [300, 800, 1500].forEach((t) => setTimeout(repor, t));
+  });
+} else if (recarregou || !alvoInicial) {
   if (location.hash) enderecoLimpo();
   window.scrollTo(0, 0);
   window.addEventListener("load", () => window.scrollTo(0, 0));
