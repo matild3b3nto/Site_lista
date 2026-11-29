@@ -273,17 +273,25 @@ if (hemiciclo) {
     lugar.addEventListener("mouseleave", () => mostrar(fixo));
   });
 }
+let correcoes = [];
+function pararCorrecoes() {
+  correcoes.forEach(clearTimeout);
+  correcoes = [];
+}
+["wheel", "touchstart", "pointerdown", "keydown"].forEach((tipo) => {
+  window.addEventListener(tipo, pararCorrecoes, { passive: true });
+});
+
 function irPara(alvo) {
+  pararCorrecoes();
   const margem = cabecalho.offsetHeight + 16;
   const destino = () => alvo.getBoundingClientRect().top + window.scrollY - margem;
   window.scrollTo({ top: destino(), behavior: "smooth" });
-  [500, 1000, 1600].forEach((tempo) => {
-    setTimeout(() => {
-      if (Math.abs(alvo.getBoundingClientRect().top - margem) > 4) {
-        window.scrollTo({ top: destino(), behavior: "smooth" });
-      }
-    }, tempo);
-  });
+  correcoes = [700, 1200, 1800].map((tempo) => setTimeout(() => {
+    if (Math.abs(alvo.getBoundingClientRect().top - margem) > 4) {
+      window.scrollTo({ top: destino(), behavior: "instant" });
+    }
+  }, tempo));
 }
 
 const enderecoLimpo = () => history.replaceState(null, "", location.pathname + location.search);
@@ -351,7 +359,7 @@ if (voltou && posicaoGuardada) {
   repor();
   window.addEventListener("load", () => {
     repor();
-    [300, 800, 1500].forEach((t) => setTimeout(repor, t));
+    correcoes = [300, 800, 1500].map((t) => setTimeout(repor, t));
   });
 } else if (recarregou || !alvoInicial) {
   if (location.hash) enderecoLimpo();
