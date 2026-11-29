@@ -307,7 +307,17 @@ const alvoInicial = location.hash && document.getElementById(location.hash.slice
 const chavePosicao = `posicao:${location.pathname}`;
 
 function guardarPosicao() {
-  try { sessionStorage.setItem(chavePosicao, String(Math.round(window.scrollY))); } catch (e) {}
+  const seccoes = [...document.querySelectorAll("main section[id], main [id].bloco, section[id]")];
+  let ancora = null;
+  for (const seccao of seccoes) {
+    if (seccao.getBoundingClientRect().top <= 1) ancora = seccao;
+  }
+  const dados = {
+    y: Math.round(window.scrollY),
+    id: ancora ? ancora.id : null,
+    desvio: ancora ? Math.round(-ancora.getBoundingClientRect().top) : 0,
+  };
+  try { sessionStorage.setItem(chavePosicao, JSON.stringify(dados)); } catch (e) {}
 }
 window.addEventListener("pagehide", guardarPosicao);
 document.addEventListener("visibilitychange", () => {
@@ -317,13 +327,27 @@ document.querySelectorAll('a[href]:not([href^="#"])').forEach((ligacao) => {
   ligacao.addEventListener("click", guardarPosicao);
 });
 
-let posicaoGuardada = null;
-try { posicaoGuardada = sessionStorage.getItem(chavePosicao); } catch (e) {}
+function lerPosicao() {
+  try { return JSON.parse(sessionStorage.getItem(chavePosicao)); } catch (e) { return null; }
+}
 
-if (voltou && posicaoGuardada !== null) {
-  const y = Number(posicaoGuardada);
+function reporPosicao(dados) {
+  const alvo = dados.id && document.getElementById(dados.id);
+  const y = alvo ? alvo.getBoundingClientRect().top + window.scrollY + dados.desvio : dados.y;
+  window.scrollTo({ top: y, behavior: "instant" });
+}
+
+window.addEventListener("pageshow", (evento) => {
+  if (!evento.persisted) return;
+  const dados = lerPosicao();
+  if (dados) reporPosicao(dados);
+});
+
+const posicaoGuardada = lerPosicao();
+
+if (voltou && posicaoGuardada) {
   if (location.hash) enderecoLimpo();
-  const repor = () => window.scrollTo(0, y);
+  const repor = () => reporPosicao(posicaoGuardada);
   repor();
   window.addEventListener("load", () => {
     repor();
