@@ -2434,3 +2434,59 @@ footer,
 body {
   overflow-x: clip;
 }
+
+/* Apelo ao voto: etiqueta do topo */
+#inicio .etiqueta-voto {
+  color: var(--destaque);
+}
+
+@media (max-width: 700px) {
+  #inicio .inicio-etiqueta {
+    flex-wrap: wrap;
+    justify-content: center;
+    row-gap: 0.35rem;
+    max-width: 20rem;
+  }
+
+  #inicio .etiqueta-separador {
+    display: none;
+  }
+
+  #inicio .etiqueta-voto {
+    order: 3;
+    flex-basis: 100%;
+    text-align: center;
+  }
+}
+
+/* Apelo ao voto: cartão final */
+.chamada .chamada-titulo {
+  margin-bottom: 0.6rem;
+  white-space: nowrap;
+}
+
+.chamada .chamada-titulo {
+  color: var(--escuro);
+}
+
+.chamada .chamada-titulo em {
+  display: inline;
+  color: var(--profundo);
+}
+
+.chamada-nome {
+  font-family: var(--fonte-titulos);
+  font-weight: 700;
+  font-size: 1.05rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--profundo);
+  opacity: 0.85;
+}
+
+@media (max-width: 400px) {
+  .chamada-nome {
+    font-size: 0.9rem;
+    letter-spacing: 0.12em;
+  }
+}
